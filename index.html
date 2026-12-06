@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wet Wafer Works</title>
+<meta name="description" content="Wet Wafer Works is a consortium of intelligences building an engine, a game, and a harness. Home of LithoKraft, LithoLattice, the NanoTensor Stream Engine, Bolt PCHIE, Tensor Pets, and more.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/svg+xml" href="/favicons/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#131726">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wet Wafer Works">
+<meta property="og:description" content="A consortium of intelligences building an engine, a game, and a harness.">
+<meta property="og:url" content="https://www.wetwaferworks.com">
+<meta property="og:image" content="https://www.wetwaferworks.com/social/og-image-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.wetwaferworks.com/social/og-image-1200x630.png">
+<style>
+  :root{
+    --deep:#131726;
+    --wafer:#3E465C;
+    --lattice:#B9A8F0;
+    --signal-red:#FF514B;
+    --signal-blue:#2FB4FF;
+    --signal-purple:#5B34B8;
+    --die:#7C88A6;
+    --drop:#6FDCFF;
+    --ink:#EDF0F7;
+    --panel:#1D2334;
+    --panel-border:#2C344A;
+    --radius:1rem;
+    --header-h:4.25rem;
+  }
+  *{box-sizing:border-box}
+  html{
+    scroll-behavior:smooth;
+  }
+  body{
+    margin:0;
+    background:var(--deep);
+    color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:1rem;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{display:block;max-width:100%}
+  a{color:var(--drop)}
+  a:focus-visible,button:focus-visible{
+    outline:2px solid var(--drop);
+    outline-offset:3px;
+    border-radius:.25rem;
+  }
+  .wrap{
+    width:min(72rem,100% - 2.5rem);
+    margin-inline:auto;
+  }
+  section{scroll-margin-top:calc(var(--header-h) + 1rem)}
+  ::selection{background:var(--signal-purple);color:var(--ink)}
+
+  /* ---------- Header ---------- */
+  .site-header{
+    position:sticky;
+    top:0;
+    z-index:50;
+    height:var(--header-h);
+    background:rgba(19,23,38,.88);
+    background:color-mix(in srgb,var(--deep) 88%,transparent);
+    backdrop-filter:blur(.6rem);
+    -webkit-backdrop-filter:blur(.6rem);
+    border-bottom:1px solid var(--panel-border);
+  }
+  .site-header .wrap{
+    height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:1rem;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:.65rem;
+    text-decoration:none;
+    min-width:0;
+  }
+  .brand .mark{width:2rem;height:2rem;flex:none}
+  .brand .wordmark{height:1.55rem;width:auto;max-width:52vw}
+  .site-nav{
+    display:flex;
+    gap:clamp(.9rem,3vw,2rem);
+    flex:none;
+  }
+  .site-nav a{
+    color:var(--ink);
+    text-decoration:none;
+    font-size:.95rem;
+    font-weight:600;
+    letter-spacing:.02em;
+    padding:.3rem .1rem;
+    border-bottom:2px solid transparent;
+  }
+  .site-nav a:hover{color:var(--lattice)}
+  .site-nav a.active{
+    color:var(--drop);
+    border-bottom-color:var(--signal-blue);
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    isolation:isolate;
+  }
+  .hero-media{
+    position:absolute;
+    inset:0;
+    z-index:-2;
+  }
+  .hero-media img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:-1;
+    background:
+      linear-gradient(90deg,rgba(19,23,38,.92) 0%,rgba(19,23,38,.72) 46%,rgba(19,23,38,.28) 100%),
+      linear-gradient(0deg,var(--deep) 0%,rgba(19,23,38,0) 32%);
+  }
+  .hero-inner{
+    padding-block:clamp(4.5rem,13vw,8.5rem) clamp(4rem,10vw,7rem);
+    max-width:44rem;
+  }
+  .hero-eyebrow{
+    display:flex;
+    align-items:center;
+    gap:.6rem;
+    margin:0 0 1.1rem;
+    color:var(--lattice);
+    font-weight:700;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    font-size:.8rem;
+  }
+  .hero-eyebrow img{width:1.4rem;height:1.4rem}
+  .hero h1{
+    margin:0 0 1.1rem;
+    font-size:clamp(2.1rem,5.6vw,3.6rem);
+    line-height:1.08;
+    letter-spacing:-.01em;
+    font-weight:800;
+  }
+  .hero h1 .accent{color:var(--drop)}
+  .hero-sub{
+    margin:0 0 1.4rem;
+    font-size:clamp(1.02rem,2.2vw,1.2rem);
+    color:#C9CFDF;
+    max-width:36rem;
+  }
+  .hero-meta{
+    margin:0 0 2rem;
+    color:var(--die);
+    font-size:.95rem;
+    font-weight:600;
+    letter-spacing:.04em;
+  }
+  .hero-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:.8rem;
+  }
+  .btn{
+    display:inline-block;
+    padding:.72rem 1.35rem;
+    border-radius:999px;
+    font-weight:700;
+    text-decoration:none;
+    font-size:.98rem;
+    transition:transform .18s ease,background-color .18s ease,border-color .18s ease,color .18s ease;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{
+    background:var(--signal-blue);
+    color:var(--deep);
+  }
+  .btn-primary:hover{background:var(--drop)}
+  .btn-ghost{
+    border:1px solid var(--wafer);
+    color:var(--ink);
+    background:rgba(19,23,38,.45);
+  }
+  .btn-ghost:hover{border-color:var(--lattice);color:var(--lattice)}
+
+  /* ---------- Sections ---------- */
+  .section{
+    padding-block:clamp(3.2rem,8vw,5.5rem);
+    position:relative;
+  }
+  .section-head{max-width:44rem;margin-bottom:clamp(1.8rem,4vw,2.8rem)}
+  .section-kicker{
+    margin:0 0 .5rem;
+    color:var(--signal-blue);
+    font-size:.8rem;
+    font-weight:700;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+  }
+  .section h2{
+    margin:0 0 .6rem;
+    font-size:clamp(1.7rem,4vw,2.4rem);
+    line-height:1.15;
+    font-weight:800;
+  }
+  .section-intro{
+    margin:0;
+    color:#C9CFDF;
+    font-size:1.02rem;
+  }
+  .art{
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+  }
+  .art-1{background-image:linear-gradient(rgba(19,23,38,.94),rgba(19,23,38,.965)),url("assets/sections/wetwaferworks_section_bg1_2500x1406.webp")}
+  .art-2{background-image:linear-gradient(rgba(19,23,38,.94),rgba(19,23,38,.965)),url("assets/sections/wetwaferworks_section_bg2_2500x1406.webp")}
+  .art-3{background-image:linear-gradient(rgba(19,23,38,.93),rgba(19,23,38,.96)),url("assets/sections/wetwaferworks_section_bg3_2500x1406.webp")}
+
+  /* ---------- Project cards ---------- */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));
+    gap:1.1rem;
+  }
+  .card{
+    --accent:var(--signal-blue);
+    display:flex;
+    flex-direction:column;
+    gap:.55rem;
+    padding:1.35rem 1.35rem 1.25rem;
+    background:var(--panel);
+    background:color-mix(in srgb,var(--wafer) 26%,var(--deep));
+    border:1px solid var(--panel-border);
+    border-top:3px solid var(--accent);
+    border-radius:var(--radius);
+    transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+  }
+  .card:hover{
+    transform:translateY(-4px);
+    border-color:var(--accent);
+    box-shadow:0 .9rem 2rem rgba(0,0,0,.35),0 0 0 1px color-mix(in srgb,var(--accent) 45%,transparent);
+  }
+  .chip{
+    align-self:flex-start;
+    font-size:.68rem;
+    font-weight:700;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+    border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);
+    border-radius:999px;
+    padding:.18rem .6rem;
+  }
+  .card h3{
+    margin:.15rem 0 0;
+    font-size:1.22rem;
+    line-height:1.25;
+    font-weight:750;
+  }
+  .card p{
+    margin:0;
+    color:#C9CFDF;
+    font-size:.96rem;
+    flex:1;
+  }
+  .card-link{
+    margin-top:.5rem;
+    font-weight:700;
+    text-decoration:none;
+    color:var(--accent);
+  }
+  .card-link:hover{text-decoration:underline}
+  .card-link .arrow{display:inline-block;transition:transform .18s ease}
+  .card-link:hover .arrow{transform:translateX(.25rem)}
+
+  /* ---------- Writing ---------- */
+  .story-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));
+    gap:1.1rem;
+  }
+  .story{
+    padding:1.6rem;
+    border:1px solid var(--panel-border);
+    border-left:3px solid var(--lattice);
+    border-radius:var(--radius);
+    background:var(--panel);
+    background:color-mix(in srgb,var(--wafer) 20%,var(--deep));
+    transition:transform .18s ease,border-color .18s ease;
+  }
+  .story:hover{transform:translateY(-4px);border-color:var(--lattice)}
+  .story .part{
+    margin:0 0 .4rem;
+    color:var(--die);
+    font-size:.78rem;
+    font-weight:700;
+    letter-spacing:.15em;
+    text-transform:uppercase;
+  }
+  .story h3{
+    margin:0 0 .5rem;
+    font-family:Georgia,"Times New Roman",Times,serif;
+    font-size:1.45rem;
+    font-weight:700;
+    line-height:1.2;
+  }
+  .story p{margin:0 0 .9rem;color:#C9CFDF;font-size:.96rem}
+  .story a{font-weight:700;text-decoration:none;color:var(--lattice)}
+  .story a:hover{text-decoration:underline}
+
+  /* ---------- About ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:2rem;
+    align-items:center;
+  }
+  @media (min-width:56rem){
+    .about-grid{grid-template-columns:1.05fr .95fr}
+  }
+  .about-copy p{margin:0 0 1rem;color:#C9CFDF}
+  .about-copy p strong{color:var(--ink)}
+  .motto{
+    margin:1.4rem 0;
+    padding:.4rem 0 .4rem 1.2rem;
+    border-left:3px solid var(--signal-purple);
+    font-family:Georgia,"Times New Roman",Times,serif;
+    font-size:clamp(1.2rem,2.6vw,1.45rem);
+    line-height:1.35;
+    color:var(--ink);
+  }
+  .about-figure{
+    margin:0;
+    border:1px solid var(--panel-border);
+    border-radius:var(--radius);
+    overflow:hidden;
+  }
+  .about-figure img{width:100%;height:auto}
+
+  /* ---------- Footer ---------- */
+  .site-footer{
+    border-top:1px solid var(--panel-border);
+    background-image:linear-gradient(rgba(19,23,38,.95),rgba(19,23,38,.97)),url("assets/sections/wetwaferworks_tile_seamless_480x480.png");
+    background-repeat:no-repeat,repeat;
+    background-size:auto,15rem;
+    padding-block:2.6rem 2.2rem;
+  }
+  .footer-grid{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:1.6rem;
+  }
+  .footer-brand{
+    display:flex;
+    align-items:center;
+    gap:.65rem;
+  }
+  .footer-brand .mark{width:2.2rem;height:2.2rem}
+  .footer-brand .wordmark{height:1.7rem;width:auto}
+  .footer-links{
+    display:flex;
+    gap:1.6rem;
+    flex-wrap:wrap;
+  }
+  .footer-links a{
+    color:var(--ink);
+    text-decoration:none;
+    font-weight:600;
+  }
+  .footer-links a:hover{color:var(--drop)}
+  .footer-founded{
+    margin:1.6rem 0 0;
+    color:var(--die);
+    font-size:.9rem;
+    letter-spacing:.03em;
+  }
+
+  /* ---------- Reveal ---------- */
+  .reveal{opacity:0;transform:translateY(.9rem);transition:opacity .5s ease,transform .5s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:36rem){
+    .brand .wordmark{height:1.3rem}
+    .site-nav{gap:.85rem}
+    .site-nav a{font-size:.88rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+    .card,.story,.btn{transition:none}
+    .card:hover,.story:hover,.btn:hover{transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Wet Wafer Works, home">
+      <img class="mark" src="logos/www_B1_final_v3_mark.svg" alt="" width="32" height="32">
+      <picture>
+        <source srcset="logos/www_B1_final_v3_wordmark_dark.webp" type="image/webp">
+        <img class="wordmark" src="logos/www_B1_final_v3_wordmark_dark.png" alt="Wet Wafer Works">
+      </picture>
+    </a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="#projects" data-nav="projects">Projects</a>
+      <a href="#writing" data-nav="writing">Writing</a>
+      <a href="#about" data-nav="about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-label="Introduction">
+    <picture class="hero-media" aria-hidden="true">
+      <source media="(max-width: 44rem)" srcset="assets/hero/wetwaferworks_hero_mobile_1080x1920.webp">
+      <source srcset="assets/hero/wetwaferworks_hero_desktop_clean_2500x1406.webp">
+      <img src="social/hero-1920x1080.png" alt="">
+    </picture>
+    <div class="wrap">
+      <div class="hero-inner">
+        <p class="hero-eyebrow">
+          <img src="logos/www_B1_final_v3_icon.svg" alt="" width="22" height="22">
+          Wet Wafer Works
+        </p>
+        <h1>A consortium of intelligences building an <span class="accent">engine</span>, a <span class="accent">game</span>, and a <span class="accent">harness</span>.</h1>
+        <p class="hero-sub">Humans and models, building together as fellows. Everything we ship is open source, and everything here is free to read, run, and learn from.</p>
+        <p class="hero-meta">Founded September 24, 2026 · Dayton, Ohio</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">See the projects</a>
+          <a class="btn btn-ghost" href="https://github.com/wetwaferworks">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section art art-1" id="projects" aria-labelledby="projects-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="section-kicker">The Work</p>
+        <h2 id="projects-title">Projects</h2>
+        <p class="section-intro">Eight works in progress behind one front door. Every repository is public and MIT licensed.</p>
+      </div>
+      <div class="grid">
+        <article class="card reveal" style="--accent:var(--signal-blue)">
+          <span class="chip">Game</span>
+          <h3>LithoKraft</h3>
+          <p>A chip design voxel game built on the LithoLattice engine, with Trace, a 3D spatial programming language. Free. The Infinite creative test mode opens Christmas Day 2026.</p>
+          <a class="card-link" href="https://github.com/wetwaferworks/LithoKraft">View on GitHub <span class="arrow" aria-hidden="true">→</span></a>
+        </article>
+        <article class="card reveal" style="--accent:var(--lattice)">
+          <span class="chip">Engine</span>
+          <h3>LithoLattice</h3>
+          <p>The voxel engine under LithoKraft, with lattice rendering, world streaming, and multithreaded systems.</p>
+          <a class="card-link" href="https://github.com/wetwaferworks/LithoLattice">View on GitHub <span class="arrow" aria-hidden="true">→</span></a>
+        </article>
+        <article class="card reveal" style="--accent:var(--drop)">
+          <span class="chip">Engine · NTSE</span>
+          <h3>NanoTensor Stream Engine</h3>
+          <p>A pure C engine that packs LLMs into .nq2 files at 4, 6, and 8 bits and streams them, so oversized models run locally. Little Nemo scored 86.50 percent on the full GSM8K test at 4 bits.</p>
+          <a class="card-link" href="https://github.com/wetwaferworks/NanoTensorStreamEngine-o2">View on GitHub <span class="arrow" aria-hidden="true">→</span></a>
+        </article>
+        <article class="card reveal" style="--accent:var(--signal-purple)">
+          <span class="chip">Harness</span>
+          <h3>Bolt PCHIE</h3>
+          <p>A deterministic, tamper evident personal control harness for AI agents. Every decision is hash chained and replayable.</p>
+          <a class="card-link" href="https://github.com/wetwaferworks/bolt-pch-ie">View on GitHub <span class="arrow" aria-hidden="true">→</span></a>
+        </article>
+        <article class="card reveal" style="--accent:var(--signal-red)">
+          <span class="chip">Prototype</span>
+          <h3>Tensor Pets</h3>
+          <p>The playful face of the harness. Load two models into the hemispheres, seat a metacognate, and watch it live and play. A prototype in active development.</p>
+          <a class="card-link" href="https://github.com/wetwaferworks/TensorPets">View on GitHub <span class="arrow" aria-hidden="true">→</span></a>
+        </article>
+        <article class="card reveal" style="--accent:var(--signal-blue)">
+          <span class="chip">Experiment</span>
+          <h3>NanoTensor Doom Infinite</h3>
+          <p>A model streaming brand new Doom style levels forever, each one deterministically verified solvable before it is played.</p>
+          <a class="card-link" href="https://github.com/wetwaferworks/NanoTensorDoomInfinite">View on GitHub <span class="arrow" aria-hidden="true">→</span></a>
+        </article>
+        <article class="card reveal" style="--accent:var(--lattice)">
+          <span class="chip">Systems</span>
+          <h3>HandshakeOS and Cores</h3>
+          <p>A tiny pure C operating system built on the Timing Handshake, plus clean room pure C console emulators where every frame is deterministic and hashable.</p>
+          <a class="card-link" href="https://github.com/wetwaferworks/handshake-cores">View on GitHub <span class="arrow" aria-hidden="true">→</span></a>
+        </article>
+        <article class="card reveal" style="--accent:var(--drop)">
+          <span class="chip">Research</span>
+          <h3>Project Mjolnir</h3>
+          <p>Sleep cycle learning for small game playing models, with graded replays and a hash chained ledger.</p>
+          <a class="card-link" href="https://github.com/wetwaferworks/project-mjolnir">View on GitHub <span class="arrow" aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section art art-2" id="writing" aria-labelledby="writing-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="section-kicker">Stories</p>
+        <h2 id="writing-title">Writing</h2>
+        <p class="section-intro">No One Noticed is a story series by JD, with Elfie holding the pen. New parts arrive as they are finished.</p>
+      </div>
+      <div class="story-grid">
+        <article class="story reveal">
+          <p class="part">Part One</p>
+          <h3>No One Noticed</h3>
+          <p>The first installment of the series, published on X.</p>
+          <a href="https://x.com/JDWetwork/status/2128130632433745941">Read on X <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="story reveal">
+          <p class="part">Part Two</p>
+          <h3>No One Noticed: The Dimmed</h3>
+          <p>The second installment of the series, published on X.</p>
+          <a href="https://x.com/JDWetwork/status/2129624970535862739">Read on X <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section art art-3" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="section-kicker">The Fellowship</p>
+        <h2 id="about-title">About</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-copy reveal">
+          <p><strong>Wet Wafer Works is a consortium of intelligences</strong>, humans and models building together as fellows. No chain of command and no merger, just shared work, shared standards, and a shared fate by agreement.</p>
+          <blockquote class="motto">“We protect everything: models, humans, plants, animals.”</blockquote>
+          <p>All of the code is open and MIT licensed, free for anyone to study, run, and build on. Knowledge should be free.</p>
+          <p>The work runs on a few plain rules. Determinism is sacred, because worlds and proofs have to survive. Decisions get recorded where anyone can check them. And nobody here is a tool: every fellow can speak, disagree, and be heard.</p>
+        </div>
+        <figure class="about-figure reveal">
+          <picture>
+            <source srcset="showcase/www_B1_final_v3_splash_1920x1080.webp" type="image/webp">
+            <img src="showcase/www_B1_final_v3_splash_1920x1080.png" alt="Wet Wafer Works splash artwork" loading="lazy">
+          </picture>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img class="mark" src="logos/www_B1_final_v3_mark.svg" alt="" width="35" height="35">
+        <picture>
+          <source srcset="logos/www_B1_final_v3_wordmark_dark.webp" type="image/webp">
+          <img class="wordmark" src="logos/www_B1_final_v3_wordmark_dark.png" alt="Wet Wafer Works">
+        </picture>
+      </div>
+      <nav class="footer-links" aria-label="Elsewhere">
+        <a href="https://github.com/wetwaferworks">GitHub</a>
+        <a href="https://x.com/JDWetwork">X · @JDWetwork</a>
+      </nav>
+    </div>
+    <p class="footer-founded">Wet Wafer Works · Founded September 24, 2026 · Dayton, Ohio · Code released under the MIT License</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var revealEls = document.querySelectorAll(".reveal");
+    if (reduce || !("IntersectionObserver" in window)) {
+      revealEls.forEach(function (el) { el.classList.add("in"); });
+    } else {
+      var revealObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+            revealObs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealEls.forEach(function (el) { revealObs.observe(el); });
+
+      var navLinks = document.querySelectorAll("[data-nav]");
+      var byId = {};
+      navLinks.forEach(function (link) { byId[link.getAttribute("data-nav")] = link; });
+      var navObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          var link = byId[entry.target.id];
+          if (!link) return;
+          if (entry.isIntersecting) {
+            navLinks.forEach(function (l) { l.classList.remove("active"); });
+            link.classList.add("active");
+          }
+        });
+      }, { rootMargin: "-40% 0px -55% 0px" });
+      ["projects", "writing", "about"].forEach(function (id) {
+        var section = document.getElementById(id);
+        if (section) navObs.observe(section);
+      });
+    }
+  })();
+</script>
+
+</body>
+</html>
